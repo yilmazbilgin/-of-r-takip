@@ -1,0 +1,44 @@
+name: APK Oluştur
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Projeyi indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Proje ZIP dosyasını aç
+        run: |
+          unzip -o Sofor_Sefer_Takip_GitHub_Hazir.zip -d proje
+          cd proje
+          echo "Proje dosyaları:"
+          ls -la
+
+      - name: APK oluştur
+        working-directory: proje
+        run: gradle :app:assembleDebug
+
+      - name: APK'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sofor-Sefer-Takip-APK
+          path: proje/app/build/outputs/apk/debug/app-debug.apk
