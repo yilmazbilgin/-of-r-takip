@@ -28,7 +28,7 @@ jobs:
 
       - name: Proje ZIP dosyasını aç
         run: |
-          unzip -o Sofor_Sefer_Takip_GitHub_Hazir.zip -d proje
+          unzip -o SoforSeferTakip_Modern_v2.zip -d proje
           cd proje
           echo "Proje dosyaları:"
           ls -la
